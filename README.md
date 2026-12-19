@@ -1,4 +1,4 @@
-# AI Engineering Trials — Episode 03: the rockfall
+# Physics Judges AI — Episode 03: the rockfall
 
 Seven AI models got the same brief, word for word: build a shelter out of pine sticks that keeps a falling rock off a tent. A Blender rigid-body simulation then dropped the rock onto every shelter, from higher and higher, until it got through. Each model got a damage report and one chance to rebuild.
 
