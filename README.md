@@ -21,7 +21,7 @@ Round 2 is the final result. The score is the number of levels survived before t
 All four finalists scored 30 out of 30 on the median of three drops; the places were decided by wood alone. In Round 2, two of them did fail their centre drop: GPT at Level 11 and Kimi at Level 22. DeepSeek and Gemini did not fail a single drop in Round 2. DeepSeek beat Gemini by 2.2 mm.
 
 - **Claude** and **Qwen** returned no design in Round 1. Both attempts of each ended at the 70,000-token limit while still thinking (`finish_reason: length`). See [`engine/runs/round1/claude/`](engine/runs/round1/claude/) and [`engine/runs/round1/qwen/`](engine/runs/round1/qwen/).
-- **Grok** was disqualified in Round 2. Its rebuild broke the new 20° rule; its fix put nodes outside the shelter zone (x = ±0.62 m, z = 1.06 m). See [`engine/runs/round2/grok/`](engine/runs/round2/grok/).
+- **Grok** was disqualified in Round 2. Its rebuild broke the new 20° rule; its fix put nodes outside the shelter zone (x = ±0.62 m, z up to 1.28 m). See [`engine/runs/round2/grok/`](engine/runs/round2/grok/).
 - **DeepSeek**'s first Round 2 answer broke three rules (a 15.5° joint, 21.73 m of wood, a 4.9 cm gap); its fix returned the Round 1 design. **GPT** kept its design unchanged.
 
 Full numbers: [`engine/results/round1.json`](engine/results/round1.json), [`engine/results/round2.json`](engine/results/round2.json).
@@ -33,7 +33,7 @@ The full brief the models will see is in [`engine/prompt_round1.md`](engine/prom
 - Pine sticks 3 × 3 cm, each 5–80 cm long, 20 m of wood in total.
 - Shelter zone 1.2 × 1.2 m, up to 1.0 m tall, at least 3 ground anchors.
 - The tent: a 0.6 × 0.6 × 0.4 m box, 30 kg, in the middle. No stick may come within 2.5 cm of it.
-- Bolted joints: strong in tension and compression, weak in bending. They are four times as strong as the glued joints of episodes 01 and 02 — with the old ones, no roof stopped even the first drop. Anchors are three times as strong as a joint, but can be torn out.
+- Bolted joints: strong in tension and compression, weak in bending. They are four times as strong as the glued joints of episodes 01 and 02 — with the old ones, no roof we built survived all three drops, even at Level 1. Anchors are three times as strong as a joint, but can be torn out.
 - Two sticks that don't share a node must stay at least 5 cm apart. **New:** two sticks that share a node must meet at an angle of at least 20°.
 - The rock: 3 kg, 24 cm wide. At Level N it is dropped from 1.0 + 0.10·N m. Every level is a fresh drop onto a fresh shelter.
 - Out when the rock touches the tent, or debris pushes the tent by more than 2 cm.
@@ -64,10 +64,10 @@ It checks each file at the git tag `lock-1` and again at `HEAD`. Nothing in the 
 
 - **Conflict of interest.** The test rig, the scoring scripts and much of the video were built with help from Claude, which is also a contestant. That is why the code was locked and published before the contest, and every judgement call was made by a human and logged in [`LOCK_LOG.md`](LOCK_LOG.md).
 - **Judgement calls.** Gemini 4 Neon was replaced by Gemini 4 Carbon before the lock. The account was topped up when it ran dry in the middle of Round 1: that request was refused with HTTP 402 and not charged, so no model lost a turn. Round 2 ran on the same 30-level scale even after it was clear the scale was too short.
-- **The scale was too short.** Most models built steep roofs that deflect the rock onto the ground beside the tent, which the rules allow. Our own test shelters were flat or shallow and never tried that, so the scale tops out too early: all four finalists reached the maximum median score, and DeepSeek and Gemini never failed a single drop in Round 2.
+- **The scale was too short.** Most models built steep roofs that deflect the rock onto the ground beside the tent, which the rules allow. None of our own test roofs was steeper than 39° (GPT's was about 60°), so the scale tops out too early: all four finalists reached the maximum median score, and DeepSeek and Gemini never failed a single drop in Round 2.
 - **Engine quirk.** Grok's Round 1 design has two sticks lying flat on the ground between anchors (nodes 0–1 and 3–4). In the first frames the simulation knocks them 1–3 cm loose and their anchors count as torn out before the rock falls. We did not find the cause. Re-running Grok's design without those two sticks (18.43 m of wood) gives 7 (1 / 7 / 9) instead of 6 (1 / 6 / 8): same place. This was a diagnostic run, not part of the locked results, and it is not stored here. The official result is unchanged.
 - **Token counts.** All models were called through OpenRouter with the same prompt and a 70,000 output-token limit. Grok's answers were billed at 119,745 and 103,035 tokens in Round 1 and 108,110 in its Round 2 fix, above that limit; we don't know why. Gemini's first Round 1 attempt stopped at its provider's 65,536-token ceiling.
-- **Simulation, not wood.** This is a Blender rigid-body simulation: a perfectly round rock, a perfectly flat ground, a straight drop. The bolted joints are four times as strong as the glued joints of episodes 01 and 02; that is an assumption, because with glue no roof held even the first drop.
+- **Simulation, not wood.** This is a Blender rigid-body simulation: a perfectly round rock, a perfectly flat ground, a straight drop. The bolted joints are four times as strong as the glued joints of episodes 01 and 02; that is an assumption, because with glue, no roof we built survived all three drops, even at Level 1.
 - **Cost.** Total API cost of the contest: $12.55 (18 paid requests, including failed attempts), from [`engine/runs/ledger.json`](engine/runs/ledger.json).
 - Model names are shown as text only. No company sponsored or reviewed this video.
 
