@@ -22,7 +22,7 @@ All four finalists scored 30 out of 30 on the median of three drops; the places 
 
 - **Claude** and **Qwen** returned no design in Round 1. Both attempts of each ended at the 70,000-token limit while still thinking (`finish_reason: length`). See [`engine/runs/round1/claude/`](engine/runs/round1/claude/) and [`engine/runs/round1/qwen/`](engine/runs/round1/qwen/).
 - **Grok** was disqualified in Round 2. Its rebuild broke the new 20° rule; its fix put nodes outside the shelter zone (x = ±0.62 m, z up to 1.28 m). See [`engine/runs/round2/grok/`](engine/runs/round2/grok/).
-- **DeepSeek**'s first Round 2 answer broke three rules (a 15.5° joint, 21.73 m of wood, a 4.9 cm gap); its fix returned the Round 1 design. **GPT** kept its design unchanged.
+- **DeepSeek**'s first Round 2 answer broke three rules (a 15.5° joint, 21.73 m of wood, a gap of 4.3 cm); its fix returned the Round 1 design. **GPT** kept its design unchanged.
 
 Full numbers: [`engine/results/round1.json`](engine/results/round1.json), [`engine/results/round2.json`](engine/results/round2.json).
 
